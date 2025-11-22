@@ -1,0 +1,49 @@
+.detalhes {
+    padding: 4.8vw;
+
+    h2 {
+        text-transform: uppercase;
+        border-bottom: 2px solid #b7b8bd;
+        padding-bottom: 8px;
+        margin-bottom: 24px;
+    }
+
+    h3 {
+        margin-bottom: 16px;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: 4fr 1fr 1fr;
+        align-items: top;
+        gap: 20px;
+
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        &__texto {
+            margin-right: 40px;
+
+            p {
+                margin-bottom: 16px;
+            }
+        }
+        }
+
+        &__infos {
+            margin-top: 40px;
+            gap: 16px;
+
+            @media (max-width: 768px) {
+                margin-top: 0px;
+                gap: 0px;
+            }
+
+            p {
+                margin-top: 4px;
+                line-height: 24px;
+            }
+        }
+}

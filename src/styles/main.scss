@@ -1,0 +1,120 @@
+@use 'variaveis';
+@use 'header';
+@use 'hero';
+@use 'filmes';
+@use 'detalhes';
+@use 'footer';
+
+@font-face {
+    font-family: Avenir;
+    src: url(../..//assets/fonts/Avenir-Regular.woff2);
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: Avenir;
+    src: url(../..//assets/fonts/Avenir-Bold.woff2);
+    font-weight: 700;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Avenir, sans-serif;
+    list-style: none;
+}
+
+body {
+    background-color: variaveis.$corDeFundo;
+}
+
+@mixin text($fontSize: 22px) {
+    font-size: $fontSize;
+    line-height: $fontSize + 8px;
+    color: variaveis.$corTextoPrincipal;
+}
+
+@mixin title($fontSize: 28px) {
+    @include text($fontSize);
+    color: variaveis.$corTextoPrincipal;
+}
+
+.text--detalhes {
+    @include text(22px);
+    color: variaveis.$corTextoSecundario;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+    }
+}
+
+.text {
+    @include text;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+    }
+}
+
+.text--small {
+    @include text(12px);
+    color: variaveis.$corTextoSecundario;
+}
+
+.title--sub {
+    @include title(20px);
+    color: variaveis.$corTextoSecundario;
+
+    @media (max-width: 768px) {
+        font-size: 18px;
+    }
+}
+
+.title {
+    @include title;
+
+    @media (max-width: 768px) {
+        font-size: 20px;
+    }
+}
+
+.title--small {
+    @include title(12px);
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 288px;
+    height: 60px;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: variaveis.$corBotaoTexto;
+    background-color: variaveis.$corBotaoPrimario;
+    text-transform: uppercase;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    padding: 8px 14px;
+    text-decoration: none;
+    border: 1px solid variaveis.$corBotaoPrimario;
+    
+    &:hover {
+        filter: brightness(.85);
+    }
+
+    &--secondary {
+        background-color: variaveis.$corBotaoSecundario;
+        color: variaveis.$corTextoSecundario;
+        border-color: variaveis.$corTextoSecundario;
+
+        &:hover {
+            background-color: variaveis.$corTextoPrincipal;
+            color: variaveis.$corBotaoTexto;
+            border-color: variaveis.$corTextoPrincipal;
+        }
+    }
+}
